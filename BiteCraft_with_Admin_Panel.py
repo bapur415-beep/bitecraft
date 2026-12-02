@@ -487,7 +487,7 @@ def lan_ip():
 def main():
     init_db()
     server = None
-    for port in range(5000, 5011):
+    for port in [int(os.environ.get("PORT", 5000))]:
         try:
             server = Server(("0.0.0.0", port), Handler)
             break
